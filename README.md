@@ -21,6 +21,12 @@ Tested on GNOME Shell 50 under Wayland with Whisp 1.8.0.
 
 See the [settings guide](whisp-scratchpad@local/README.md#customize) to change the shortcut, keep Whisp in window lists or let Whisp handle Escape.
 
+## Acknowledgements
+
+[Wisp](https://github.com/sulemaanhamza/wisp), a beautifully simple macOS scratchpad, inspired this extension. I wanted the same quick way to summon and dismiss a scratchpad on GNOME.
+
+Thanks to Tanay Bhomia for building [Whisp](https://github.com/tanaybhomia/Whisp), the GNOME app that handles the note-taking.
+
 ## AI-assisted development
 
 OpenAI Codex generated the extension code. I directed the design, tested it on my GNOME 50 Wayland desktop and used that feedback to refine the shortcuts and animations. This is an independent project with no official affiliation with Whisp or GNOME.
