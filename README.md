@@ -1,6 +1,6 @@
 # Whisp Bringer Upper
 
-Press **Ctrl+Space** to bring [Whisp](https://github.com/tanaybhomia/Whisp) to your current workspace. Type a note, then press **Escape** or **Ctrl+Space** to tuck it away. Whisp stays running so you can pick up where you left off.
+Press **Ctrl+Space** to bring [Whisp](https://github.com/tanaybhomia/Whisp) to your current workspace. Type a note, then press **Escape** or **Ctrl+Space** to tuck it away. Whisp stays running so you can pick up where you left off. This extension was inspired by [Wisp](https://github.com/sulemaanhamza/wisp), a scratchpad for macOS.
 
 This independent GNOME Shell extension works with the [Whisp Flatpak](https://flathub.org/apps/io.github.tanaybhomia.Whisp). Whisp handles editing and saving your notes. The extension manages shortcuts and window behavior.
 
@@ -20,12 +20,6 @@ Tested on GNOME Shell 50 under Wayland with Whisp 1.8.0.
 - Whisp's main window is hidden from window lists by default. Pinned dock icons may remain visible.
 
 See the [settings guide](whisp-scratchpad@local/README.md#customize) to change the shortcut, keep Whisp in window lists or let Whisp handle Escape.
-
-## Acknowledgements
-
-[Wisp](https://github.com/sulemaanhamza/wisp), a beautifully simple macOS scratchpad, inspired this extension. I wanted the same quick way to summon and dismiss a scratchpad on GNOME.
-
-Thanks to Tanay Bhomia for building [Whisp](https://github.com/tanaybhomia/Whisp), the GNOME app that handles the note-taking.
 
 ## AI-assisted development
 
