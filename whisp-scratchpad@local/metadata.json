@@ -1,0 +1,7 @@
+{
+  "uuid": "whisp-scratchpad@local",
+  "name": "Whisp Scratchpad",
+  "description": "Summon and hide Whisp with a global shortcut.",
+  "shell-version": ["50"],
+  "settings-schema": "org.gnome.shell.extensions.whisp-scratchpad"
+}

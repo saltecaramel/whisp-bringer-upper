@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.whisp-scratchpad" path="/org/gnome/shell/extensions/whisp-scratchpad/">
+    <key name="toggle-whisp" type="as">
+      <default>['&lt;Control&gt;space']</default>
+      <summary>Toggle Whisp</summary>
+      <description>Keyboard shortcut to summon or minimize Whisp.</description>
+    </key>
+    <key name="hide-from-window-list" type="b">
+      <default>true</default>
+      <summary>Hide Whisp from window lists</summary>
+      <description>Ask GNOME Shell to omit Whisp's main window from window lists.</description>
+    </key>
+    <key name="dismiss-whisp" type="as">
+      <default>['Escape']</default>
+      <summary>Dismiss the focused Whisp window</summary>
+    </key>
+  </schema>
+</schemalist>
