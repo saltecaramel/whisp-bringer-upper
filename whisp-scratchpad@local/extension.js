@@ -26,6 +26,7 @@ export default class WhispScratchpadExtension extends Extension {
         });
         this._settings = this.getSettings();
         this._hiddenWindows = new Map();
+        this._raisedWindows = new Map();
         this._pendingWindows = new Map();
         this._tracker = Shell.WindowTracker.get_default();
         this._createdId = global.display.connect('window-created', (_display, window) => {
@@ -64,6 +65,11 @@ export default class WhispScratchpadExtension extends Extension {
             window.show_in_window_list();
         }
         this._hiddenWindows.clear();
+        for (const [window, id] of this._raisedWindows) {
+            window.disconnect(id);
+            window.unmake_above();
+        }
+        this._raisedWindows.clear();
         this._settings = null;
         this._tracker = null;
     }
@@ -88,6 +94,13 @@ export default class WhispScratchpadExtension extends Extension {
     _updateWindow(window) {
         if (!this._isWhispWindow(window))
             return;
+        // Keep the scratchpad visible without taking focus from the selected app.
+        // Leave existing Always on Top choices alone on disable.
+        if (!window.is_above() && !this._raisedWindows.has(window)) {
+            window.make_above();
+            const id = window.connect('unmanaged', () => this._raisedWindows.delete(window));
+            this._raisedWindows.set(window, id);
+        }
         if (this._settings.get_boolean('hide-from-window-list')) {
             if (!this._hiddenWindows.has(window) && !window.is_skip_taskbar()) {
                 window.hide_from_window_list();
@@ -187,7 +200,9 @@ export default class WhispScratchpadExtension extends Extension {
 
     _toggle() {
         const windows = this._windows();
-        const window = windows.find(candidate => candidate.has_focus()) ?? windows[0];
+        const workspace = global.workspace_manager.get_active_workspace();
+        const visible = windows.find(w => !w.minimized && w.located_on_workspace(workspace));
+        const window = visible ?? windows[0];
         if (!window) {
             const app = Shell.AppSystem.get_default().lookup_app(DESKTOP_ID);
             if (app)
@@ -197,13 +212,12 @@ export default class WhispScratchpadExtension extends Extension {
             return;
         }
         this._updateWindow(window);
-        const focus = global.display.focus_window;
-        if (!window.minimized && (window.has_focus() || (focus && window.is_ancestor_of_transient(focus)))) {
+        if (visible) {
             this._dismiss(window);
             return;
         }
         // Bring Whisp to the current workspace instead of switching away from it.
-        window.change_workspace(global.workspace_manager.get_active_workspace());
+        window.change_workspace(workspace);
         const actor = window.get_compositor_private();
         if (window.minimized && actor && !Main.overview.visible) {
             this._restoring = actor;

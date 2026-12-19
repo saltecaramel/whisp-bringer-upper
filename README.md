@@ -14,7 +14,8 @@ Tested on GNOME Shell 50 under Wayland with Whisp 1.8.0.
 
 ## How it behaves
 
-- **Ctrl+Space** launches Whisp if needed, brings it forward if another app has focus, or minimizes it if it's already focused.
+- **Ctrl+Space** hides Whisp if it's visible on the current workspace, even after Alt+Tab. Otherwise it launches or restores Whisp here.
+- **Alt+Tab** switches keyboard focus to another app while Whisp stays visible above ordinary windows on the same workspace.
 - **Escape** dismisses the main window, even when you're using an embedded control such as search.
 - The window fades and scales over 140 ms when dismissed or restored. The first launch uses GNOME's usual animation.
 - Whisp's main window is hidden from window lists by default. Pinned dock icons may remain visible.

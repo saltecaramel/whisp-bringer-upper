@@ -1,8 +1,10 @@
 # Whisp Scratchpad
 
-A GNOME Shell 50 companion for the installed `io.github.tanaybhomia.Whisp` app. Press **Ctrl+Space** to launch or focus Whisp; press it while Whisp is focused to minimize it. Press **Escape** to minimize the focused main window. This takes precedence over Escape in embedded controls such as search. The app remains running after minimization. A Whisp window already open on another workspace moves to the current workspace when summoned.
+A GNOME Shell 50 companion for the installed `io.github.tanaybhomia.Whisp` app. Press **Ctrl+Space** to show or hide Whisp on the current workspace. Press **Escape** to minimize the focused main window. This takes precedence over Escape in embedded controls such as search. The app remains running after minimization. A Whisp window already open on another workspace moves to the current workspace when summoned.
 
 The extension asks GNOME to exclude Whisp's main window from window lists. Dock and switcher extensions may handle application icons differently, and a pinned Whisp icon can remain visible. Whisp's own dialogs remain ordinary windows. This is an independent extension, not part of Whisp.
+
+Whisp stays above ordinary windows on the same workspace when you switch apps. Press **Ctrl+Space** once to hide it while keeping keyboard focus in the other app.
 
 Whisp fades and scales between 96% and full size over 140 ms when dismissed or restored with the keyboard. The initial app launch uses GNOME’s usual opening animation.
 
